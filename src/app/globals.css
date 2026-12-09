@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
+/* ---- DevJobs Board theme: bold editorial job board ----
+   Warm paper, heavy ink, one vivid ember accent. Tokens adapt to
+   dark mode via prefers-color-scheme; components use the tokens
+   (bg-paper, text-ink, bg-ember...) so no per-component dark: rules. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #faf5ee;
+  --surface: #fffdf9;
+  --ink: #1c1512;
+  --ink-soft: #6b6156;
+  --line: #e7ddd0;
+  --ember: #ef4b1f;
+  --ember-deep: #c9330c;
+  --ember-soft: #ffe7dc;
+  --ember-ink: #8a2a0b;
+  --gold: #ffb000;
+  --mint: #0d7a4c;
+  --mint-soft: #dcf2e4;
+  --coal: #171210;
+  --cream: #faf5ee;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #161110;
+    --surface: #221a17;
+    --ink: #f4ede3;
+    --ink-soft: #b6a99b;
+    --line: #3b2f28;
+    --ember: #ff6a3d;
+    --ember-deep: #ff8a5c;
+    --ember-soft: #3d2013;
+    --ember-ink: #ffb59a;
+    --gold: #ffc53d;
+    --mint: #3ecf8e;
+    --mint-soft: #123527;
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-ember: var(--ember);
+  --color-ember-deep: var(--ember-deep);
+  --color-ember-soft: var(--ember-soft);
+  --color-ember-ink: var(--ember-ink);
+  --color-gold: var(--gold);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-coal: var(--coal);
+  --color-cream: var(--cream);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@theme {
+  /* Hard offset shadows — the editorial "printed card" look. */
+  --shadow-pop: 4px 4px 0 0 var(--color-ink);
+  --shadow-pop-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-pop-ember: 5px 5px 0 0 var(--color-ember);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--ember);
+  color: #fff;
+}
+
+/* Subtle dot texture used on the hero panel. */
+.dot-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--color-ink) 16%, transparent) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 16px 16px;
 }

@@ -52,22 +52,25 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
     return (
       <div
         role="status"
-        className="rounded-xl border border-emerald-300 bg-emerald-50 p-6 text-center dark:border-emerald-800 dark:bg-emerald-950/50"
+        className="rounded-2xl border-2 border-mint bg-mint-soft p-6 text-center"
       >
-        <p className="text-2xl" aria-hidden="true">
+        <span
+          aria-hidden="true"
+          className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-mint font-display text-xl font-black text-white"
+        >
           ✓
-        </p>
-        <h2 className="mt-2 text-lg font-semibold text-emerald-900 dark:text-emerald-200">
+        </span>
+        <h2 className="mt-3 font-display text-lg font-extrabold tracking-tight text-mint">
           Application sent!
         </h2>
-        <p className="mt-1 text-sm text-emerald-800 dark:text-emerald-300">
+        <p className="mt-1 text-sm font-medium text-ink-soft">
           Thanks, {name.split(" ")[0]}. Your application for <strong>{jobTitle}</strong> was received.
           The hiring team will contact you at <strong>{email}</strong>.
         </p>
-        <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">
+        <p className="mt-2 font-mono text-xs font-semibold text-ink-soft">
           Reference: {applicationId}
         </p>
-        <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 text-xs text-ink-soft">
           Demo note: applications are stored in memory on the server and in your browser only.
         </p>
       </div>
@@ -75,12 +78,12 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
   }
 
   const inputClass =
-    "w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100";
+    "w-full rounded-lg border-2 border-ink/20 bg-paper px-3 py-2 text-sm font-medium text-ink placeholder:text-ink-soft/60 focus:border-ember focus:outline-none focus:ring-4 focus:ring-ember/20";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" aria-label={`Apply for ${jobTitle}`}>
       <div>
-        <label htmlFor="app-name" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <label htmlFor="app-name" className="mb-1 block text-sm font-semibold text-ink">
           Full name *
         </label>
         <input
@@ -96,7 +99,7 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
       </div>
 
       <div>
-        <label htmlFor="app-email" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
+        <label htmlFor="app-email" className="mb-1 block text-sm font-semibold text-ink">
           Email *
         </label>
         <input
@@ -111,8 +114,8 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
       </div>
 
       <div>
-        <label htmlFor="app-portfolio" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          Portfolio / GitHub URL <span className="font-normal text-zinc-500">(optional)</span>
+        <label htmlFor="app-portfolio" className="mb-1 block text-sm font-semibold text-ink">
+          Portfolio / GitHub URL <span className="font-normal text-ink-soft">(optional)</span>
         </label>
         <input
           id="app-portfolio"
@@ -125,8 +128,8 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
       </div>
 
       <div>
-        <label htmlFor="app-cover" className="block text-sm font-medium text-zinc-700 dark:text-zinc-300">
-          Cover letter * <span className="font-normal text-zinc-500">(min. 20 characters)</span>
+        <label htmlFor="app-cover" className="mb-1 block text-sm font-semibold text-ink">
+          Cover letter * <span className="font-normal text-ink-soft">(min. 20 characters)</span>
         </label>
         <textarea
           id="app-cover"
@@ -141,7 +144,7 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
       </div>
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950/50 dark:text-red-300">
+        <p role="alert" className="rounded-lg border-2 border-ember-deep bg-ember-soft px-3 py-2 text-sm font-semibold text-ember-ink">
           {error}
         </p>
       )}
@@ -149,7 +152,7 @@ export default function ApplicationForm({ jobId, jobTitle }: ApplicationFormProp
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-lg bg-ember px-4 py-3 font-display text-sm font-extrabold uppercase tracking-wide text-white shadow-pop-sm transition hover:bg-ember-deep active:translate-x-[2px] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
       >
         {submitting ? "Sending…" : "Submit application"}
       </button>
