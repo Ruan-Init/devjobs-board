@@ -32,6 +32,21 @@ export const metadata: Metadata = {
     description:
       "Find developer jobs: remote, hybrid and on-site positions for junior, mid-level and senior engineers.",
     type: "website",
+    images: [
+      {
+        url: "https://devjobs-board-ashen.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "DevJobs Board — Developer jobs",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DevJobs Board — Developer jobs",
+    description:
+      "Find developer jobs: remote, hybrid and on-site positions for junior, mid-level and senior engineers.",
+    images: ["https://devjobs-board-ashen.vercel.app/og-image.png"],
   },
 };
 
